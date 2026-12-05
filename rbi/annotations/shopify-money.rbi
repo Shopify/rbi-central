@@ -176,7 +176,7 @@ class Money
   def fraction(rate); end
 
   sig { params(splits: T::Array[Numeric], strategy: Symbol).returns(T::Array[Money]) }
-  def allocate(splits, strategy); end
+  def allocate(splits, strategy = :roundrobin); end
 
   sig { params(maximums: T::Array[T.any(Money, Numeric, String)]).returns(T::Array[Money]) }
   def allocate_max_amounts(maximums); end
