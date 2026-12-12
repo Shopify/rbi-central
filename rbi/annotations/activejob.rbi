@@ -40,6 +40,7 @@ class ActiveJob::Base
   end
   def self.before_perform(*filters, &blk); end
 
+  # @version < 8.1.0.beta1
   sig do
     type_parameters(:ExceptionType)
       .params(
@@ -52,6 +53,16 @@ class ActiveJob::Base
   end
   def self.discard_on(*exceptions, &block); end
 
+  # @version >= 8.1.0.beta1
+  sig do
+    params(
+      exceptions: T.any(Module, String),
+      report: T::Boolean,
+      block: T.nilable(T.proc.params(job: T.attached_class, error: T.untyped).void)
+    ).void
+  end
+  def self.discard_on(*exceptions, report: false, &block); end
+
   sig do
     params(
       klasses: T.any(Module, String),
@@ -61,6 +72,7 @@ class ActiveJob::Base
   end
   def self.rescue_from(*klasses, with: nil, &block); end
 
+  # @version < 8.1.0.beta1
   sig do
     params(
       exceptions: T.any(Module, String),
@@ -73,6 +85,21 @@ class ActiveJob::Base
     ).void
   end
   def self.retry_on(*exceptions, wait: 3.seconds, attempts: 5, queue: nil, priority: nil, jitter: ActiveJob::Exceptions::JITTER_DEFAULT, &block); end
+
+  # @version >= 8.1.0.beta1
+  sig do
+    params(
+      exceptions: T.any(Module, String),
+      wait: T.any(ActiveSupport::Duration, Integer, Symbol, T.proc.params(executions: Integer).returns(Integer)),
+      attempts: T.any(Integer, Symbol),
+      queue: T.nilable(T.any(String, Symbol)),
+      priority: T.untyped,
+      jitter: Numeric,
+      report: T::Boolean,
+      block: T.nilable(T.proc.params(job: T.attached_class, error: T.untyped).void)
+    ).void
+  end
+  def self.retry_on(*exceptions, wait: 3.seconds, attempts: 5, queue: nil, priority: nil, jitter: ActiveJob::Exceptions::JITTER_DEFAULT, report: false, &block); end
 
   sig { params(part_name: T.nilable(T.any(String, Symbol)), block: T.nilable(T.proc.bind(T.attached_class).returns(T.untyped))).void }
   def self.queue_as(part_name = nil, &block); end
