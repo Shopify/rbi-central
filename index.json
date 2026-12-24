@@ -142,6 +142,11 @@
       "rspec/expectations"
     ]
   },
+  "rspec-mocks": {
+    "requires": [
+      "rspec/mocks"
+    ]
+  },
   "shopify-money": {
     "requires": [
       "money"
