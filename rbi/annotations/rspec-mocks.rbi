@@ -12,12 +12,12 @@ module RSpec::Mocks::ExampleMethods
 end
 
 class RSpec::Mocks::AllowanceTarget
-  sig { params(matcher: RSpec::Mocks::Matchers::Matcher, block: T.nilable(Proc)).void }
+  sig { params(matcher: RSpec::Mocks::Matchers::Matcher, block: T.nilable(Proc)).returns(T.untyped) }
   def to(matcher, &block); end
 end
 
 class RSpec::Mocks::AnyInstanceAllowanceTarget
-  sig { params(matcher: RSpec::Mocks::Matchers::Matcher, block: T.nilable(Proc)).void }
+  sig { params(matcher: RSpec::Mocks::Matchers::Matcher, block: T.nilable(Proc)).returns(T.untyped) }
   def to(matcher, &block); end
 end
 

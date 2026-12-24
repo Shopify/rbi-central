@@ -1,10 +1,10 @@
 # typed: true
 
 module RSpec::Expectations::ExpectationTarget::InstanceMethods
-  sig { params(matcher: T.anything, message: T.nilable(T.any(String, Proc)), block: T.nilable(Proc)).void }
+  sig { params(matcher: T.anything, message: T.nilable(T.any(String, Proc)), block: T.nilable(Proc)).returns(T.untyped) }
   def not_to(matcher = nil, message = nil, &block); end
 
-  sig { params(matcher: T.anything, message: T.nilable(T.any(String, Proc)), block: T.nilable(Proc)).void }
+  sig { params(matcher: T.anything, message: T.nilable(T.any(String, Proc)), block: T.nilable(Proc)).returns(T.untyped) }
   def to(matcher = nil, message = nil, &block); end
 end
 
