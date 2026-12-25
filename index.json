@@ -132,6 +132,8 @@
       "rainbow/version"
     ]
   },
+  "rubocop": {},
+  "rubocop-ast": {},
   "shopify-money": {
     "requires": [
       "money"
