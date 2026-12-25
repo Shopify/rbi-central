@@ -133,6 +133,10 @@
     ]
   },
   "rspec-core": {
+    "dependencies": [
+      "rspec-expectations",
+      "rspec-mocks"
+    ],
     "requires": [
       "rspec/core"
     ]

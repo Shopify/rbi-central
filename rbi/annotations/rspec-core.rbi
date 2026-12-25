@@ -36,3 +36,14 @@ class RSpec::Core::Configuration
   end
   def around(scope = nil, *meta, &block); end
 end
+
+class RSpec::Core::ExampleGroup
+  # @shim: RSpec extends example groups with this through `RSpec.configure`
+  extend RSpec::Matchers::DSL
+
+  # @shim: RSpec includes this when it configures the mock framework
+  include RSpec::Mocks::ExampleMethods
+
+  # @shim: RSpec includes this last, so its `expect` overrides `RSpec::Mocks::ExampleMethods::ExpectHost#expect`
+  include RSpec::Matchers
+end
