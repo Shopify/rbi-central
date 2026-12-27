@@ -132,7 +132,12 @@
       "rainbow/version"
     ]
   },
-  "rubocop": {},
+  "rubocop": {
+    "requires": [
+      "rubocop",
+      "rubocop/rspec/expect_offense"
+    ]
+  },
   "rubocop-ast": {},
   "shopify-money": {
     "requires": [
