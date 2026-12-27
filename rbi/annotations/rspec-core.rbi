@@ -47,3 +47,8 @@ class RSpec::Core::ExampleGroup
   # @shim: RSpec includes this last, so its `expect` overrides `RSpec::Mocks::ExampleMethods::ExpectHost#expect`
   include RSpec::Matchers
 end
+
+module RSpec::Core::MemoizedHelpers
+  sig { returns(RSpec::Expectations::ExpectationTarget) }
+  def is_expected; end
+end

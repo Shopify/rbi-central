@@ -1,5 +1,13 @@
 # typed: true
 
+module RSpec::Mocks::ArgumentMatchers
+  sig { returns(RSpec::Mocks::ArgumentMatchers::AnyArgsMatcher) }
+  def any_args; end
+
+  sig { params(args: T.anything).returns(RSpec::Mocks::ArgumentMatchers::HashIncludingMatcher) }
+  def hash_including(*args); end
+end
+
 module RSpec::Mocks::ExampleMethods
   sig { params(target: T.anything).returns(RSpec::Mocks::AllowanceTarget) }
   def allow(target); end
@@ -9,6 +17,9 @@ module RSpec::Mocks::ExampleMethods
 
   sig { params(method_name: T.any(String, Symbol), block: T.nilable(Proc)).returns(RSpec::Mocks::Matchers::Receive) }
   def receive(method_name, &block); end
+
+  sig { params(message_return_value_hash: T::Hash[T.any(String, Symbol), T.anything], _block: T.nilable(Proc)).returns(RSpec::Mocks::Matchers::ReceiveMessages) }
+  def receive_messages(message_return_value_hash, &_block); end
 end
 
 class RSpec::Mocks::AllowanceTarget
