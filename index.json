@@ -132,6 +132,25 @@
       "rainbow/version"
     ]
   },
+  "rspec-core": {
+    "dependencies": [
+      "rspec-expectations",
+      "rspec-mocks"
+    ],
+    "requires": [
+      "rspec/core"
+    ]
+  },
+  "rspec-expectations": {
+    "requires": [
+      "rspec/expectations"
+    ]
+  },
+  "rspec-mocks": {
+    "requires": [
+      "rspec/mocks"
+    ]
+  },
   "shopify-money": {
     "requires": [
       "money"
