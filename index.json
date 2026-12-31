@@ -112,6 +112,7 @@
   },
   "pagy": {},
   "parse-cron": {},
+  "parser": {},
   "phonelib": {},
   "pundit": {},
   "railties": {
