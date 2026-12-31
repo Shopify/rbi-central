@@ -15,6 +15,11 @@ class RuboCop::Cop::Base
   def processed_source; end
 end
 
+module RuboCop::Ext::Comment
+  sig { returns(::Parser::Source::Range) }
+  def source_range; end
+end
+
 module RuboCop::RSpec::ExpectOffense
   sig { params(correction: String, loop: T::Boolean, source: T.nilable(String)).void }
   def expect_correction(correction, loop: T.unsafe(nil), source: T.unsafe(nil)); end
