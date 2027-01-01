@@ -47,6 +47,7 @@
     ]
   },
   "alba": {},
+  "ast": {},
   "aws-sdk-acm": {
     "dependencies": [
       "nokogiri"
@@ -145,6 +146,8 @@
     ]
   },
   "rubocop-ast": {},
+  "rubocop-rspec": {},
+  "rubydex": {},
   "shopify-money": {
     "requires": [
       "money"

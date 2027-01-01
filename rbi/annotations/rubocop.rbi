@@ -6,10 +6,13 @@ class RuboCop::CLI
 end
 
 class RuboCop::Config
-  sig { params(cop: T.any(String, T.class_of(RuboCop::Cop::Base))).returns(T::Hash[String, T.untyped]) }
+  sig { params(_arg0: String, _arg1: T.anything, _arg2: T.nilable(Proc)).returns(Object) }
+  def dig(*_arg0, **_arg1, &_arg2); end
+
+  sig { params(cop: T.any(String, T.class_of(RuboCop::Cop::Base))).returns(T::Hash[String, Object]) }
   def for_cop(cop); end
 
-  sig { params(cop: T.any(String, T.class_of(RuboCop::Cop::Base))).returns(T::Hash[String, T.untyped]) }
+  sig { params(cop: T.any(String, T.class_of(RuboCop::Cop::Base))).returns(T::Hash[String, Object]) }
   def for_enabled_cop(cop); end
 end
 
@@ -33,8 +36,14 @@ class RuboCop::Cop::Base
   sig { returns(String) }
   def cop_name; end
 
+  sig { params(source: String, path: T.nilable(String)).returns(RuboCop::AST::ProcessedSource) }
+  def parse(source, path = T.unsafe(nil)); end
+
   sig { returns(RuboCop::AST::ProcessedSource) }
   def processed_source; end
+
+  sig { returns(T.nilable(Rubydex::Graph)) }
+  def project_index; end
 
   sig { void }
   def self.exclude_from_registry; end
@@ -54,6 +63,23 @@ class RuboCop::Cop::Corrector < ::Parser::Source::TreeRewriter
   def replace(node_or_range, content); end
 end
 
+class RuboCop::Cop::Layout::ClassStructure < ::RuboCop::Cop::Base
+  private
+
+  sig { params(node: RuboCop::AST::Node).returns(T::Array[RuboCop::AST::Node]) }
+  def movable_span(node); end
+
+  sig { params(node: RuboCop::AST::Node).returns(T::Array[RuboCop::AST::Node]) }
+  def moved_group(node); end
+end
+
+class RuboCop::Cop::Layout::EmptyLineBetweenDefs < ::RuboCop::Cop::Base
+  private
+
+  sig { params(node: T.nilable(RuboCop::AST::Node)).returns(T.nilable(T::Boolean)) }
+  def candidate?(node); end
+end
+
 class RuboCop::Cop::Metrics::Utils::AbcSizeCalculator
   sig { params(node: RuboCop::AST::Node, discount_repeated_attributes: T::Boolean).returns([Float, String]) }
   def self.calculate(node, discount_repeated_attributes: T.unsafe(nil)); end
@@ -65,6 +91,25 @@ class RuboCop::Cop::Metrics::Utils::CodeLengthCalculator
 end
 
 class RuboCop::Cop::Registry
+  sig { returns(T::Array[Symbol]) }
+  def departments; end
+
+  sig { returns(T::Array[String]) }
+  def names; end
+
+  sig do
+    params(
+      name: String,
+      path: T.nilable(String),
+      warn: T::Boolean,
+      correct_namespace: T::Boolean
+    ).returns(String)
+  end
+  def qualified_cop_name(name, path, warn: T.unsafe(nil), correct_namespace: T.unsafe(nil)); end
+
+  sig { params(department: Symbol).returns(RuboCop::Cop::Registry) }
+  def without_department(department); end
+
   sig { returns(RuboCop::Cop::Registry) }
   def self.global; end
 end
@@ -72,6 +117,11 @@ end
 class RuboCop::Cop::Style::BisectedAttrAccessor::Macro
   sig { returns(T::Boolean) }
   def all_bisected?; end
+end
+
+class RuboCop::Cop::VariableForce::Variable
+  sig { returns(RuboCop::AST::Node) }
+  def declaration_node; end
 end
 
 class RuboCop::DirectiveComment
@@ -116,6 +166,9 @@ end
 module RuboCop::Cop::ProjectIndexHelp
   private
 
+  sig { params(const_node: RuboCop::AST::ConstNode).returns(T.nilable(Rubydex::Declaration)) }
+  def resolve_constant_in_index(const_node); end
+
   sig { params(path: String, other: String).returns(T::Boolean) }
   def same_file?(path, other); end
 end
@@ -156,6 +209,16 @@ module RuboCop::Cop::RangeHelp
     ).returns(::Parser::Source::Range)
   end
   def range_with_surrounding_space(range_positional = T.unsafe(nil), range: T.unsafe(nil), side: T.unsafe(nil), newlines: T.unsafe(nil), whitespace: T.unsafe(nil), continuations: T.unsafe(nil), buffer: T.unsafe(nil)); end
+
+  sig do
+    params(
+      source_buffer: ::Parser::Source::Buffer,
+      line_number: Integer,
+      column: T.any(Integer, T::Range[Integer]),
+      length: Integer
+    ).returns(::Parser::Source::Range)
+  end
+  def source_range(source_buffer, line_number, column, length = T.unsafe(nil)); end
 end
 
 module RuboCop::Cop::Util

@@ -34,6 +34,17 @@ class Parser::Source::Comment
 
   sig { returns(String) }
   def text; end
+
+  sig { returns(Symbol) }
+  def type; end
+
+  sig do
+    params(
+      ast: T.nilable(::Parser::AST::Node),
+      comments: T::Array[::Parser::Source::Comment]
+    ).returns(T::Hash[::Parser::Source::Map, T::Array[::Parser::Source::Comment]])
+  end
+  def self.associate_locations(ast, comments); end
 end
 
 class Parser::Source::Map
@@ -225,4 +236,12 @@ class Parser::Source::Range
 
   sig { params(begin_pos: Integer, end_pos: Integer).returns(::Parser::Source::Range) }
   def with(begin_pos: T.unsafe(nil), end_pos: T.unsafe(nil)); end
+end
+
+class Parser::Source::TreeRewriter
+  sig { returns(T::Array[[::Parser::Source::Range, String]]) }
+  def as_replacements; end
+
+  sig { returns(String) }
+  def process; end
 end

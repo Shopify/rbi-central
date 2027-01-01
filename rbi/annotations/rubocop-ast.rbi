@@ -109,8 +109,14 @@ class RuboCop::AST::Node
   sig { returns(T::Boolean) }
   def cbase_type?; end
 
-  sig { returns(T::Array[T.untyped]) }
+  sig { returns(T.nilable(T::Boolean)) }
+  def chained?; end
+
+  sig { returns(T::Array[T.nilable(T.any(Complex, Float, Integer, Rational, RuboCop::AST::Node, String, Symbol))]) }
   def children; end
+
+  sig { params(param0: RuboCop::AST::Node).returns(T.nilable(T::Boolean)) }
+  def class_constructor?(param0 = T.unsafe(nil)); end
 
   sig { returns(T::Boolean) }
   def class_type?; end
@@ -347,6 +353,9 @@ class RuboCop::AST::Node
   sig { returns(T::Boolean) }
   def nil_type?; end
 
+  sig { returns(T::Array[T.nilable(T.any(Complex, Float, Integer, Rational, RuboCop::AST::Node, String, Symbol))]) }
+  def node_parts; end
+
   sig { returns(T::Boolean) }
   def not_type?; end
 
@@ -409,6 +418,9 @@ class RuboCop::AST::Node
 
   sig { returns(T::Boolean) }
   def rational_type?; end
+
+  sig { params(param0: RuboCop::AST::Node).returns(T.nilable(RuboCop::AST::Node)) }
+  def receiver(param0 = T.unsafe(nil)); end
 
   sig { returns(T::Boolean) }
   def redo_type?; end
@@ -519,6 +531,11 @@ class RuboCop::AST::Node
   def zsuper_type?; end
 end
 
+class RuboCop::AST::ArgNode < ::RuboCop::AST::Node
+  sig { returns(T.nilable(Symbol)) }
+  def name; end
+end
+
 class RuboCop::AST::ArgsNode < ::RuboCop::AST::Node
   sig { returns(::Parser::Source::Map::Collection) }
   def loc; end
@@ -541,6 +558,9 @@ class RuboCop::AST::AsgnNode < ::RuboCop::AST::Node
 
   sig { returns(::Parser::Source::Map::Variable) }
   def loc; end
+
+  sig { returns(Symbol) }
+  def name; end
 end
 
 class RuboCop::AST::BlockNode < ::RuboCop::AST::Node
@@ -619,6 +639,10 @@ class RuboCop::AST::HashNode < ::RuboCop::AST::Node
   sig { returns(T::Boolean) }
   def braces?; end
 
+  sig { params(block: T.proc.params(key: RuboCop::AST::Node, value: RuboCop::AST::Node).void).returns(T.self_type) }
+  sig { returns(T::Enumerator[RuboCop::AST::PairNode]) }
+  def each_pair(&block); end
+
   sig { returns(T::Array[RuboCop::AST::Node]) }
   def keys; end
 
@@ -661,9 +685,22 @@ class RuboCop::AST::IfNode < ::RuboCop::AST::Node
   def unless?; end
 end
 
+class RuboCop::AST::IndexNode < ::RuboCop::AST::Node
+  sig { returns(Symbol) }
+  def method_name; end
+end
+
 class RuboCop::AST::IntNode < ::RuboCop::AST::Node
   sig { returns(Integer) }
   def value; end
+end
+
+class RuboCop::AST::LambdaNode < ::RuboCop::AST::Node
+  sig { returns(Symbol) }
+  def method_name; end
+
+  sig { returns(NilClass) }
+  def receiver; end
 end
 
 class RuboCop::AST::ModuleNode < ::RuboCop::AST::Node
@@ -675,6 +712,9 @@ class RuboCop::AST::ModuleNode < ::RuboCop::AST::Node
 end
 
 class RuboCop::AST::NodeLayout
+  sig { params(index: Integer).returns(T::Array[T.any(Symbol, T::Class[T.anything])]) }
+  def kinds(index); end
+
   sig { params(type: T.nilable(Symbol)).returns(T.nilable(RuboCop::AST::NodeLayout)) }
   def self.of(type); end
 end
@@ -682,6 +722,9 @@ end
 class RuboCop::AST::NodePattern
   sig { returns(RuboCop::AST::NodePattern::Node) }
   def ast; end
+
+  sig { returns(T.nilable(Thread::Backtrace::Location)) }
+  def definition_location; end
 
   sig { params(_arg0: T.anything, _arg1: T.anything, _arg2: T.nilable(Proc)).returns(Integer) }
   def positional_parameters(*_arg0, **_arg1, &_arg2); end
@@ -694,10 +737,10 @@ class RuboCop::AST::NodePattern::Node < ::Parser::AST::Node
   sig { returns(T::Range[Numeric]) }
   def arity_range; end
 
-  sig { returns(T.untyped) }
+  sig { returns(T.nilable(T.any(Numeric, Regexp, RuboCop::AST::NodePattern::Node, String, Symbol))) }
   def child; end
 
-  sig { returns(T::Array[T.untyped]) }
+  sig { returns(T::Array[T.any(Numeric, Regexp, RuboCop::AST::NodePattern::Node, String, Symbol)]) }
   def children; end
 
   sig { returns(T::Array[RuboCop::AST::NodePattern::Node]) }
@@ -761,13 +804,16 @@ end
 class RuboCop::AST::SendNode < ::RuboCop::AST::Node
   sig { returns(::Parser::Source::Map::Send) }
   def loc; end
+
+  sig { returns(T::Boolean) }
+  def send_type?; end
 end
 
 class RuboCop::AST::StrNode < ::RuboCop::AST::Node
   sig { returns(T::Boolean) }
   def heredoc?; end
 
-  sig { returns(String) }
+  sig { returns(T.nilable(T.any(RuboCop::AST::Node, String))) }
   def value; end
 end
 
@@ -795,7 +841,47 @@ class RuboCop::AST::VarNode < ::RuboCop::AST::Node
   def name; end
 end
 
+module RuboCop::AST::BasicLiteralNode
+  sig { returns(T.nilable(T.any(Complex, Float, Integer, Rational, RuboCop::AST::Node, String, Symbol))) }
+  def value; end
+end
+
+module RuboCop::AST::BinaryOperatorNode
+  sig { returns(RuboCop::AST::Node) }
+  def lhs; end
+end
+
 module RuboCop::AST::CollectionNode
+  sig { params(_arg0: T.anything, _arg1: T.anything, _arg2: T.nilable(Proc)).returns(T::Boolean) }
+  def any?(*_arg0, **_arg1, &_arg2); end
+
+  sig { params(_arg0: T.anything, _arg1: T.anything, _arg2: T.nilable(Proc)).returns(T::Boolean) }
+  def empty?(*_arg0, **_arg1, &_arg2); end
+
+  sig { params(_arg0: T.anything, _arg1: T.anything, _arg2: T.nilable(Proc)).returns(RuboCop::AST::Node) }
+  def fetch(*_arg0, **_arg1, &_arg2); end
+
+  sig do
+    params(
+      _arg0: T.anything,
+      _arg1: T.anything,
+      _arg2: T.nilable(T.proc.params(node: RuboCop::AST::Node).returns(T.anything))
+    ).returns(T.nilable(RuboCop::AST::Node))
+  end
+  def find(*_arg0, **_arg1, &_arg2); end
+
+  sig { params(_arg0: T.anything, _arg1: T.anything, _arg2: T.nilable(Proc)).returns(T.nilable(RuboCop::AST::Node)) }
+  def first(*_arg0, **_arg1, &_arg2); end
+
+  sig do
+    type_parameters(:U).params(
+      _arg0: T::Module[T.type_parameter(:U)],
+      _arg1: T.anything,
+      _arg2: T.nilable(Proc)
+    ).returns(T::Array[T.type_parameter(:U)])
+  end
+  def grep(*_arg0, **_arg1, &_arg2); end
+
   sig { params(_arg0: T.anything, _arg1: T.anything, _arg2: T.nilable(Proc)).returns(Integer) }
   def length(*_arg0, **_arg1, &_arg2); end
 end
@@ -855,6 +941,9 @@ end
 module RuboCop::AST::MethodDispatchNode
   sig { params(param0: RuboCop::AST::Node).returns(T.nilable(T::Boolean)) }
   def adjacent_def_modifier?(param0 = T.unsafe(nil)); end
+
+  sig { returns(T::Boolean) }
+  def assignment?; end
 
   sig { returns(T.nilable(T::Boolean)) }
   def bare_access_modifier?; end
@@ -935,4 +1024,9 @@ module RuboCop::AST::ParameterizedNode::RestArguments
 
   sig { returns(T.nilable(RuboCop::AST::Node)) }
   def last_argument; end
+end
+
+module RuboCop::AST::Sexp
+  sig { params(type: Symbol, children: T.anything).returns(RuboCop::AST::Node) }
+  def s(type, *children); end
 end
