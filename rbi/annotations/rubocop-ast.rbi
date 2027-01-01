@@ -28,6 +28,9 @@ class RuboCop::AST::Node
   sig { returns(T::Boolean) }
   def any_def_type?; end
 
+  sig { params(types: Symbol, block: T.proc.params(node: RuboCop::AST::Node).returns(T.anything)).returns(T::Boolean) }
+  def any_descendant?(*types, &block); end
+
   sig { returns(T::Boolean) }
   def any_match_pattern_type?; end
 
@@ -59,7 +62,13 @@ class RuboCop::AST::Node
   def array_type?; end
 
   sig { returns(T::Boolean) }
+  def assignment?; end
+
+  sig { returns(T::Boolean) }
   def back_ref_type?; end
+
+  sig { returns(T::Boolean) }
+  def basic_literal?; end
 
   sig { returns(T::Boolean) }
   def begin_type?; end
@@ -108,6 +117,9 @@ class RuboCop::AST::Node
 
   sig { returns(T::Boolean) }
   def complex_type?; end
+
+  sig { returns(T::Boolean) }
+  def conditional?; end
 
   sig { returns(T.nilable(String)) }
   def const_name; end
@@ -163,6 +175,9 @@ class RuboCop::AST::Node
 
   sig { returns(T::Boolean) }
   def find_pattern_type?; end
+
+  sig { returns(Integer) }
+  def first_line; end
 
   sig { returns(T::Boolean) }
   def float_type?; end
@@ -263,6 +278,21 @@ class RuboCop::AST::Node
   sig { returns(T::Boolean) }
   def lambda_type?; end
 
+  sig { returns(Integer) }
+  def last_line; end
+
+  sig { returns(T.nilable(T.any(Integer, RuboCop::AST::Node, Symbol))) }
+  def left_sibling; end
+
+  sig { returns(T::Boolean) }
+  def literal?; end
+
+  sig { params(which_loc: Symbol).returns(T::Boolean) }
+  def loc?(which_loc); end
+
+  sig { params(which_loc: Symbol, str: String).returns(T::Boolean) }
+  def loc_is?(which_loc, str); end
+
   sig { returns(T::Boolean) }
   def lvar_type?; end
 
@@ -345,6 +375,9 @@ class RuboCop::AST::Node
   def op_asgn_type?; end
 
   sig { returns(T::Boolean) }
+  def operator_keyword?; end
+
+  sig { returns(T::Boolean) }
   def optarg_type?; end
 
   sig { returns(T::Boolean) }
@@ -404,6 +437,9 @@ class RuboCop::AST::Node
   sig { returns(T::Boolean) }
   def return_type?; end
 
+  sig { returns(T.nilable(T.any(Integer, RuboCop::AST::Node, Symbol))) }
+  def right_sibling; end
+
   sig { returns(T::Boolean) }
   def sclass_type?; end
 
@@ -443,6 +479,9 @@ class RuboCop::AST::Node
   sig { returns(T::Boolean) }
   def true_type?; end
 
+  sig { returns(Symbol) }
+  def type; end
+
   sig { params(types: Symbol).returns(T::Boolean) }
   def type?(*types); end
 
@@ -457,6 +496,9 @@ class RuboCop::AST::Node
 
   sig { returns(T::Boolean) }
   def until_type?; end
+
+  sig { returns(T::Boolean) }
+  def variable?; end
 
   sig { returns(T::Boolean) }
   def when_type?; end
@@ -477,49 +519,301 @@ class RuboCop::AST::Node
   def zsuper_type?; end
 end
 
+class RuboCop::AST::ArgsNode < ::RuboCop::AST::Node
+  sig { returns(::Parser::Source::Map::Collection) }
+  def loc; end
+end
+
+class RuboCop::AST::ArrayNode < ::RuboCop::AST::Node
+  sig { returns(::Parser::Source::Map::Collection) }
+  def loc; end
+
+  sig { params(type: Symbol).returns(T.nilable(T::Boolean)) }
+  def percent_literal?(type = T.unsafe(nil)); end
+
+  sig { returns(T::Array[RuboCop::AST::Node]) }
+  def values; end
+end
+
+class RuboCop::AST::AsgnNode < ::RuboCop::AST::Node
+  sig { returns(T.nilable(RuboCop::AST::Node)) }
+  def expression; end
+
+  sig { returns(::Parser::Source::Map::Variable) }
+  def loc; end
+end
+
 class RuboCop::AST::BlockNode < ::RuboCop::AST::Node
+  sig { returns(T::Array[RuboCop::AST::Node]) }
+  def argument_list; end
+
+  sig { returns(T.any(RuboCop::AST::ArgsNode, T::Array[RuboCop::AST::Node])) }
+  def arguments; end
+
   sig { returns(T.nilable(RuboCop::AST::Node)) }
   def body; end
 
+  sig { returns(T.nilable(RuboCop::AST::Node)) }
+  def first_argument; end
+
+  sig { returns(::Parser::Source::Map::Collection) }
+  def loc; end
+
+  sig { returns(Symbol) }
+  def method_name; end
+
   sig { returns(T.any(RuboCop::AST::SendNode, RuboCop::AST::SuperNode, RuboCop::AST::LambdaNode, RuboCop::AST::IndexNode)) }
   def send_node; end
+
+  sig { returns(T::Boolean) }
+  def single_line?; end
+end
+
+class RuboCop::AST::CasgnNode < ::RuboCop::AST::Node
+  sig { returns(::Parser::Source::Map::Constant) }
+  def loc; end
 end
 
 class RuboCop::AST::ClassNode < ::RuboCop::AST::Node
   sig { returns(T.nilable(RuboCop::AST::Node)) }
   def body; end
+
+  sig { returns(RuboCop::AST::ConstNode) }
+  def identifier; end
+
+  sig { returns(::Parser::Source::Map::Definition) }
+  def loc; end
+
+  sig { returns(T.nilable(RuboCop::AST::Node)) }
+  def parent_class; end
+end
+
+class RuboCop::AST::ConstNode < ::RuboCop::AST::Node
+  sig { returns(::Parser::Source::Map::Constant) }
+  def loc; end
 end
 
 class RuboCop::AST::DefNode < ::RuboCop::AST::Node
+  sig { returns(RuboCop::AST::ArgsNode) }
+  def arguments; end
+
   sig { returns(T.nilable(RuboCop::AST::Node)) }
   def body; end
+
+  sig { returns(T::Boolean) }
+  def endless?; end
+
+  sig { returns(::Parser::Source::Map::MethodDefinition) }
+  def loc; end
 
   sig { returns(Symbol) }
   def method_name; end
 end
 
+class RuboCop::AST::DstrNode < ::RuboCop::AST::StrNode
+  sig { returns(T.any(::Parser::Source::Map::Collection, ::Parser::Source::Map::Heredoc)) }
+  def loc; end
+end
+
 class RuboCop::AST::HashNode < ::RuboCop::AST::Node
+  sig { returns(T::Boolean) }
+  def braces?; end
+
+  sig { returns(T::Array[RuboCop::AST::Node]) }
+  def keys; end
+
+  sig { returns(::Parser::Source::Map::Collection) }
+  def loc; end
+
   sig { returns(T::Array[RuboCop::AST::PairNode]) }
   def pairs; end
+
+  sig { returns(T::Array[RuboCop::AST::Node]) }
+  def values; end
+end
+
+class RuboCop::AST::IfNode < ::RuboCop::AST::Node
+  sig { returns(T::Array[T.nilable(RuboCop::AST::Node)]) }
+  def branches; end
+
+  sig { returns(T.nilable(RuboCop::AST::Node)) }
+  def else_branch; end
+
+  sig { returns(T::Boolean) }
+  def elsif?; end
+
+  sig { returns(T::Boolean) }
+  def if?; end
+
+  sig { returns(T.nilable(RuboCop::AST::Node)) }
+  def if_branch; end
+
+  sig { returns(T.any(::Parser::Source::Map::Condition, ::Parser::Source::Map::Keyword, ::Parser::Source::Map::Ternary)) }
+  def loc; end
+
+  sig { returns(T::Boolean) }
+  def modifier_form?; end
+
+  sig { returns(T::Boolean) }
+  def ternary?; end
+
+  sig { returns(T::Boolean) }
+  def unless?; end
+end
+
+class RuboCop::AST::IntNode < ::RuboCop::AST::Node
+  sig { returns(Integer) }
+  def value; end
+end
+
+class RuboCop::AST::ModuleNode < ::RuboCop::AST::Node
+  sig { returns(RuboCop::AST::ConstNode) }
+  def identifier; end
+
+  sig { returns(::Parser::Source::Map::Definition) }
+  def loc; end
+end
+
+class RuboCop::AST::NodeLayout
+  sig { params(type: T.nilable(Symbol)).returns(T.nilable(RuboCop::AST::NodeLayout)) }
+  def self.of(type); end
+end
+
+class RuboCop::AST::NodePattern
+  sig { returns(RuboCop::AST::NodePattern::Node) }
+  def ast; end
+
+  sig { params(_arg0: T.anything, _arg1: T.anything, _arg2: T.nilable(Proc)).returns(Integer) }
+  def positional_parameters(*_arg0, **_arg1, &_arg2); end
+end
+
+class RuboCop::AST::NodePattern::Node < ::Parser::AST::Node
+  sig { returns(T.any(Integer, T::Range[Numeric])) }
+  def arity; end
+
+  sig { returns(T::Range[Numeric]) }
+  def arity_range; end
+
+  sig { returns(T.untyped) }
+  def child; end
+
+  sig { returns(T::Array[T.untyped]) }
+  def children; end
+
+  sig { returns(T::Array[RuboCop::AST::NodePattern::Node]) }
+  def children_nodes; end
+
+  sig { returns(Symbol) }
+  def type; end
+end
+
+class RuboCop::AST::PairNode < ::RuboCop::AST::Node
+  sig { returns(::Parser::Source::Map::Operator) }
+  def loc; end
 end
 
 class RuboCop::AST::ProcessedSource
+  sig { params(args: T.any(Integer, T::Range[Integer])).returns(T.nilable(T.any(String, T::Array[String]))) }
+  def [](*args); end
+
   sig { returns(T.nilable(RuboCop::AST::Node)) }
   def ast; end
 
   sig { returns(::Parser::Source::Buffer) }
   def buffer; end
 
+  sig { params(line: Integer).returns(T.nilable(::Parser::Source::Comment)) }
+  def comment_at_line(line); end
+
   sig { returns(T::Array[::Parser::Source::Comment]) }
   def comments; end
+
+  sig { params(source_range: ::Parser::Source::Range).returns(T::Boolean) }
+  def contains_comment?(source_range); end
+
+  sig { params(line_range: T::Range[Integer], block: T.proc.params(comment: ::Parser::Source::Comment).void).void }
+  sig { params(line_range: T::Range[Integer]).returns(T::Enumerator[::Parser::Source::Comment]) }
+  def each_comment_in_lines(line_range, &block); end
+
+  sig { returns(String) }
+  def file_path; end
 
   sig { returns(T::Array[String]) }
   def lines; end
 end
 
+class RuboCop::AST::RegexpNode < ::RuboCop::AST::Node
+  sig { returns(::Parser::Source::Map::Collection) }
+  def loc; end
+
+  sig { returns(RuboCop::AST::Node) }
+  def regopt; end
+end
+
+class RuboCop::AST::SelfClassNode < ::RuboCop::AST::Node
+  sig { returns(T.nilable(RuboCop::AST::Node)) }
+  def body; end
+
+  sig { returns(::Parser::Source::Map::Definition) }
+  def loc; end
+end
+
+class RuboCop::AST::SendNode < ::RuboCop::AST::Node
+  sig { returns(::Parser::Source::Map::Send) }
+  def loc; end
+end
+
+class RuboCop::AST::StrNode < ::RuboCop::AST::Node
+  sig { returns(T::Boolean) }
+  def heredoc?; end
+
+  sig { returns(String) }
+  def value; end
+end
+
+class RuboCop::AST::SuperNode < ::RuboCop::AST::Node
+  sig { returns(T::Array[RuboCop::AST::Node]) }
+  def arguments; end
+
+  sig { returns(::Parser::Source::Map::Keyword) }
+  def loc; end
+end
+
 class RuboCop::AST::SymbolNode < ::RuboCop::AST::Node
+  sig { returns(::Parser::Source::Map::Collection) }
+  def loc; end
+
   sig { returns(Symbol) }
   def value; end
+end
+
+class RuboCop::AST::VarNode < ::RuboCop::AST::Node
+  sig { returns(::Parser::Source::Map::Variable) }
+  def loc; end
+
+  sig { returns(Symbol) }
+  def name; end
+end
+
+module RuboCop::AST::CollectionNode
+  sig { params(_arg0: T.anything, _arg1: T.anything, _arg2: T.nilable(Proc)).returns(Integer) }
+  def length(*_arg0, **_arg1, &_arg2); end
+end
+
+module RuboCop::AST::ConditionalNode
+  sig { returns(T.nilable(RuboCop::AST::Node)) }
+  def body; end
+
+  sig { returns(T.nilable(RuboCop::AST::Node)) }
+  def condition; end
+end
+
+module RuboCop::AST::ConstantNode
+  sig { returns(T.nilable(RuboCop::AST::Node)) }
+  def namespace; end
+
+  sig { returns(Symbol) }
+  def short_name; end
 end
 
 module RuboCop::AST::Descendence
@@ -542,6 +836,14 @@ module RuboCop::AST::Descendence
   def each_node(*types, &block); end
 end
 
+module RuboCop::AST::Ext::Range
+  sig { returns(T::Boolean) }
+  def begins_its_line?; end
+
+  sig { params(other: T.any(::Parser::Source::Range, ::Parser::Source::Comment, RuboCop::AST::Node)).returns(T::Boolean) }
+  def same_line?(other); end
+end
+
 module RuboCop::AST::HashElementNode
   sig { returns(RuboCop::AST::Node) }
   def key; end
@@ -551,21 +853,74 @@ module RuboCop::AST::HashElementNode
 end
 
 module RuboCop::AST::MethodDispatchNode
+  sig { params(param0: RuboCop::AST::Node).returns(T.nilable(T::Boolean)) }
+  def adjacent_def_modifier?(param0 = T.unsafe(nil)); end
+
+  sig { returns(T.nilable(T::Boolean)) }
+  def bare_access_modifier?; end
+
+  sig { returns(T.nilable(RuboCop::AST::BlockNode)) }
+  def block_node; end
+
+  sig { params(node: RuboCop::AST::Node).returns(T::Boolean) }
+  def def_modifier?(node = T.unsafe(nil)); end
+
+  sig { returns(T::Boolean) }
+  def dot?; end
+
   sig { returns(Symbol) }
   def method_name; end
 
+  sig { returns(T.nilable(T::Boolean)) }
+  def non_bare_access_modifier?; end
+
   sig { returns(T.nilable(RuboCop::AST::Node)) }
   def receiver; end
+
+  sig { returns(T::Boolean) }
+  def safe_navigation?; end
+
+  sig { returns(T.nilable(::Parser::Source::Range)) }
+  def selector; end
+
+  sig { returns(T.nilable(T::Boolean)) }
+  def self_receiver?; end
 end
 
 module RuboCop::AST::MethodIdentifierPredicates
+  sig { returns(T::Boolean) }
+  def assignment_method?; end
+
   sig { params(name: T.any(String, Symbol)).returns(T::Boolean) }
   def method?(name); end
+
+  sig { returns(T::Boolean) }
+  def operator_method?; end
+end
+
+module RuboCop::AST::NodePattern::Macros
+  sig { params(method_name: Symbol, pattern_str: String, keyword_defaults: T.anything).returns(Symbol) }
+  def def_node_matcher(method_name, pattern_str, **keyword_defaults); end
+
+  sig { params(method_name: Symbol, pattern_str: String, keyword_defaults: T.anything).returns(Symbol) }
+  def def_node_search(method_name, pattern_str, **keyword_defaults); end
 end
 
 module RuboCop::AST::ParameterizedNode
   sig { returns(T::Boolean) }
   def arguments?; end
+
+  sig { returns(T::Boolean) }
+  def block_argument?; end
+
+  sig { returns(T.nilable(RuboCop::AST::Node)) }
+  def first_argument; end
+
+  sig { returns(T.nilable(RuboCop::AST::Node)) }
+  def last_argument; end
+
+  sig { returns(T::Boolean) }
+  def parenthesized?; end
 end
 
 module RuboCop::AST::ParameterizedNode::RestArguments

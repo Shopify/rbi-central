@@ -134,8 +134,13 @@
     ]
   },
   "rubocop": {
+    "dependencies": [
+      "rspec"
+    ],
     "requires": [
+      "rspec",
       "rubocop",
+      "rubocop/rspec/cop_helper",
       "rubocop/rspec/expect_offense"
     ]
   },
