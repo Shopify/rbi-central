@@ -47,6 +47,7 @@
     ]
   },
   "alba": {},
+  "ast": {},
   "aws-sdk-acm": {
     "dependencies": [
       "nokogiri"
@@ -112,6 +113,7 @@
   },
   "pagy": {},
   "parse-cron": {},
+  "parser": {},
   "phonelib": {},
   "pundit": {},
   "railties": {
@@ -132,6 +134,20 @@
       "rainbow/version"
     ]
   },
+  "rubocop": {
+    "dependencies": [
+      "rspec"
+    ],
+    "requires": [
+      "rspec",
+      "rubocop",
+      "rubocop/rspec/cop_helper",
+      "rubocop/rspec/expect_offense"
+    ]
+  },
+  "rubocop-ast": {},
+  "rubocop-rspec": {},
+  "rubydex": {},
   "shopify-money": {
     "requires": [
       "money"
