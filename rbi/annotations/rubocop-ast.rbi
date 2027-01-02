@@ -28,7 +28,7 @@ class RuboCop::AST::Node
   sig { returns(T::Boolean) }
   def any_def_type?; end
 
-  sig { params(types: Symbol, block: T.proc.params(node: RuboCop::AST::Node).returns(T.anything)).returns(T::Boolean) }
+  sig { override.params(types: Symbol, block: T.proc.params(node: RuboCop::AST::Node).returns(T.anything)).returns(T::Boolean) }
   def any_descendant?(*types, &block); end
 
   sig { returns(T::Boolean) }
@@ -112,7 +112,7 @@ class RuboCop::AST::Node
   sig { returns(T.nilable(T::Boolean)) }
   def chained?; end
 
-  sig { returns(T::Array[T.nilable(T.any(Complex, Float, Integer, Rational, RuboCop::AST::Node, String, Symbol))]) }
+  sig { override.returns(T::Array[T.nilable(T.any(Complex, Float, Integer, Rational, RuboCop::AST::Node, String, Symbol))]) }
   def children; end
 
   sig { params(param0: RuboCop::AST::Node).returns(T.nilable(T::Boolean)) }
@@ -491,7 +491,7 @@ class RuboCop::AST::Node
   sig { returns(T::Boolean) }
   def true_type?; end
 
-  sig { returns(Symbol) }
+  sig { override.returns(Symbol) }
   def type; end
 
   sig { params(types: Symbol).returns(T::Boolean) }
@@ -537,12 +537,12 @@ class RuboCop::AST::ArgNode < ::RuboCop::AST::Node
 end
 
 class RuboCop::AST::ArgsNode < ::RuboCop::AST::Node
-  sig { returns(::Parser::Source::Map::Collection) }
+  sig { override.returns(::Parser::Source::Map::Collection) }
   def loc; end
 end
 
 class RuboCop::AST::ArrayNode < ::RuboCop::AST::Node
-  sig { returns(::Parser::Source::Map::Collection) }
+  sig { override.returns(::Parser::Source::Map::Collection) }
   def loc; end
 
   sig { params(type: Symbol).returns(T.nilable(T::Boolean)) }
@@ -556,7 +556,7 @@ class RuboCop::AST::AsgnNode < ::RuboCop::AST::Node
   sig { returns(T.nilable(RuboCop::AST::Node)) }
   def expression; end
 
-  sig { returns(::Parser::Source::Map::Variable) }
+  sig { override.returns(::Parser::Source::Map::Variable) }
   def loc; end
 
   sig { returns(Symbol) }
@@ -576,7 +576,7 @@ class RuboCop::AST::BlockNode < ::RuboCop::AST::Node
   sig { returns(T.nilable(RuboCop::AST::Node)) }
   def first_argument; end
 
-  sig { returns(::Parser::Source::Map::Collection) }
+  sig { override.returns(::Parser::Source::Map::Collection) }
   def loc; end
 
   sig { returns(Symbol) }
@@ -585,12 +585,12 @@ class RuboCop::AST::BlockNode < ::RuboCop::AST::Node
   sig { returns(T.any(RuboCop::AST::SendNode, RuboCop::AST::SuperNode, RuboCop::AST::LambdaNode, RuboCop::AST::IndexNode)) }
   def send_node; end
 
-  sig { returns(T::Boolean) }
+  sig { override.returns(T::Boolean) }
   def single_line?; end
 end
 
 class RuboCop::AST::CasgnNode < ::RuboCop::AST::Node
-  sig { returns(::Parser::Source::Map::Constant) }
+  sig { override.returns(::Parser::Source::Map::Constant) }
   def loc; end
 end
 
@@ -601,7 +601,7 @@ class RuboCop::AST::ClassNode < ::RuboCop::AST::Node
   sig { returns(RuboCop::AST::ConstNode) }
   def identifier; end
 
-  sig { returns(::Parser::Source::Map::Definition) }
+  sig { override.returns(::Parser::Source::Map::Definition) }
   def loc; end
 
   sig { returns(T.nilable(RuboCop::AST::Node)) }
@@ -609,7 +609,7 @@ class RuboCop::AST::ClassNode < ::RuboCop::AST::Node
 end
 
 class RuboCop::AST::ConstNode < ::RuboCop::AST::Node
-  sig { returns(::Parser::Source::Map::Constant) }
+  sig { override.returns(::Parser::Source::Map::Constant) }
   def loc; end
 end
 
@@ -623,7 +623,7 @@ class RuboCop::AST::DefNode < ::RuboCop::AST::Node
   sig { returns(T::Boolean) }
   def endless?; end
 
-  sig { returns(::Parser::Source::Map::MethodDefinition) }
+  sig { override.returns(::Parser::Source::Map::MethodDefinition) }
   def loc; end
 
   sig { returns(Symbol) }
@@ -631,7 +631,7 @@ class RuboCop::AST::DefNode < ::RuboCop::AST::Node
 end
 
 class RuboCop::AST::DstrNode < ::RuboCop::AST::StrNode
-  sig { returns(T.any(::Parser::Source::Map::Collection, ::Parser::Source::Map::Heredoc)) }
+  sig { override.returns(T.any(::Parser::Source::Map::Collection, ::Parser::Source::Map::Heredoc)) }
   def loc; end
 end
 
@@ -646,7 +646,7 @@ class RuboCop::AST::HashNode < ::RuboCop::AST::Node
   sig { returns(T::Array[RuboCop::AST::Node]) }
   def keys; end
 
-  sig { returns(::Parser::Source::Map::Collection) }
+  sig { override.returns(::Parser::Source::Map::Collection) }
   def loc; end
 
   sig { returns(T::Array[RuboCop::AST::PairNode]) }
@@ -672,10 +672,10 @@ class RuboCop::AST::IfNode < ::RuboCop::AST::Node
   sig { returns(T.nilable(RuboCop::AST::Node)) }
   def if_branch; end
 
-  sig { returns(T.any(::Parser::Source::Map::Condition, ::Parser::Source::Map::Keyword, ::Parser::Source::Map::Ternary)) }
+  sig { override.returns(T.any(::Parser::Source::Map::Condition, ::Parser::Source::Map::Keyword, ::Parser::Source::Map::Ternary)) }
   def loc; end
 
-  sig { returns(T::Boolean) }
+  sig { override.returns(T::Boolean) }
   def modifier_form?; end
 
   sig { returns(T::Boolean) }
@@ -686,20 +686,20 @@ class RuboCop::AST::IfNode < ::RuboCop::AST::Node
 end
 
 class RuboCop::AST::IndexNode < ::RuboCop::AST::Node
-  sig { returns(Symbol) }
+  sig { override.returns(Symbol) }
   def method_name; end
 end
 
 class RuboCop::AST::IntNode < ::RuboCop::AST::Node
-  sig { returns(Integer) }
+  sig { override.returns(Integer) }
   def value; end
 end
 
 class RuboCop::AST::LambdaNode < ::RuboCop::AST::Node
-  sig { returns(Symbol) }
+  sig { override.returns(Symbol) }
   def method_name; end
 
-  sig { returns(NilClass) }
+  sig { override.returns(NilClass) }
   def receiver; end
 end
 
@@ -707,7 +707,7 @@ class RuboCop::AST::ModuleNode < ::RuboCop::AST::Node
   sig { returns(RuboCop::AST::ConstNode) }
   def identifier; end
 
-  sig { returns(::Parser::Source::Map::Definition) }
+  sig { override.returns(::Parser::Source::Map::Definition) }
   def loc; end
 end
 
@@ -740,18 +740,18 @@ class RuboCop::AST::NodePattern::Node < ::Parser::AST::Node
   sig { returns(T.nilable(T.any(Numeric, Regexp, RuboCop::AST::NodePattern::Node, String, Symbol))) }
   def child; end
 
-  sig { returns(T::Array[T.any(Numeric, Regexp, RuboCop::AST::NodePattern::Node, String, Symbol)]) }
+  sig { override.returns(T::Array[T.any(Numeric, Regexp, RuboCop::AST::NodePattern::Node, String, Symbol)]) }
   def children; end
 
   sig { returns(T::Array[RuboCop::AST::NodePattern::Node]) }
   def children_nodes; end
 
-  sig { returns(Symbol) }
+  sig { override.returns(Symbol) }
   def type; end
 end
 
 class RuboCop::AST::PairNode < ::RuboCop::AST::Node
-  sig { returns(::Parser::Source::Map::Operator) }
+  sig { override.returns(::Parser::Source::Map::Operator) }
   def loc; end
 end
 
@@ -786,7 +786,7 @@ class RuboCop::AST::ProcessedSource
 end
 
 class RuboCop::AST::RegexpNode < ::RuboCop::AST::Node
-  sig { returns(::Parser::Source::Map::Collection) }
+  sig { override.returns(::Parser::Source::Map::Collection) }
   def loc; end
 
   sig { returns(RuboCop::AST::Node) }
@@ -797,15 +797,15 @@ class RuboCop::AST::SelfClassNode < ::RuboCop::AST::Node
   sig { returns(T.nilable(RuboCop::AST::Node)) }
   def body; end
 
-  sig { returns(::Parser::Source::Map::Definition) }
+  sig { override.returns(::Parser::Source::Map::Definition) }
   def loc; end
 end
 
 class RuboCop::AST::SendNode < ::RuboCop::AST::Node
-  sig { returns(::Parser::Source::Map::Send) }
+  sig { override.returns(::Parser::Source::Map::Send) }
   def loc; end
 
-  sig { returns(T::Boolean) }
+  sig { override.returns(T::Boolean) }
   def send_type?; end
 end
 
@@ -813,7 +813,7 @@ class RuboCop::AST::StrNode < ::RuboCop::AST::Node
   sig { returns(T::Boolean) }
   def heredoc?; end
 
-  sig { returns(T.nilable(T.any(RuboCop::AST::Node, String))) }
+  sig { override.returns(T.nilable(T.any(RuboCop::AST::Node, String))) }
   def value; end
 end
 
@@ -821,20 +821,20 @@ class RuboCop::AST::SuperNode < ::RuboCop::AST::Node
   sig { returns(T::Array[RuboCop::AST::Node]) }
   def arguments; end
 
-  sig { returns(::Parser::Source::Map::Keyword) }
+  sig { override.returns(::Parser::Source::Map::Keyword) }
   def loc; end
 end
 
 class RuboCop::AST::SymbolNode < ::RuboCop::AST::Node
-  sig { returns(::Parser::Source::Map::Collection) }
+  sig { override.returns(::Parser::Source::Map::Collection) }
   def loc; end
 
-  sig { returns(Symbol) }
+  sig { override.returns(Symbol) }
   def value; end
 end
 
 class RuboCop::AST::VarNode < ::RuboCop::AST::Node
-  sig { returns(::Parser::Source::Map::Variable) }
+  sig { override.returns(::Parser::Source::Map::Variable) }
   def loc; end
 
   sig { returns(Symbol) }
@@ -972,7 +972,7 @@ module RuboCop::AST::MethodDispatchNode
   sig { returns(T.nilable(::Parser::Source::Range)) }
   def selector; end
 
-  sig { returns(T.nilable(T::Boolean)) }
+  sig { override.returns(T.nilable(T::Boolean)) }
   def self_receiver?; end
 end
 
@@ -1016,13 +1016,13 @@ module RuboCop::AST::ParameterizedNode::RestArguments
   sig { returns(T::Array[RuboCop::AST::Node]) }
   def arguments; end
 
-  sig { returns(T::Boolean) }
+  sig { override.returns(T::Boolean) }
   def arguments?; end
 
-  sig { returns(T.nilable(RuboCop::AST::Node)) }
+  sig { override.returns(T.nilable(RuboCop::AST::Node)) }
   def first_argument; end
 
-  sig { returns(T.nilable(RuboCop::AST::Node)) }
+  sig { override.returns(T.nilable(RuboCop::AST::Node)) }
   def last_argument; end
 end
 

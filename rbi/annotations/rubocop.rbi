@@ -50,16 +50,16 @@ class RuboCop::Cop::Base
 end
 
 class RuboCop::Cop::Corrector < ::Parser::Source::TreeRewriter
-  sig { params(node_or_range: T.any(::Parser::Source::Comment, ::Parser::Source::Range, RuboCop::AST::Node), content: String).returns(T.self_type) }
+  sig { override.params(node_or_range: T.any(::Parser::Source::Comment, ::Parser::Source::Range, RuboCop::AST::Node), content: String).returns(T.self_type) }
   def insert_after(node_or_range, content); end
 
-  sig { params(node_or_range: T.any(::Parser::Source::Comment, ::Parser::Source::Range, RuboCop::AST::Node), content: String).returns(T.self_type) }
+  sig { override.params(node_or_range: T.any(::Parser::Source::Comment, ::Parser::Source::Range, RuboCop::AST::Node), content: String).returns(T.self_type) }
   def insert_before(node_or_range, content); end
 
-  sig { params(node_or_range: T.any(::Parser::Source::Comment, ::Parser::Source::Range, RuboCop::AST::Node)).returns(T.self_type) }
+  sig { override.params(node_or_range: T.any(::Parser::Source::Comment, ::Parser::Source::Range, RuboCop::AST::Node)).returns(T.self_type) }
   def remove(node_or_range); end
 
-  sig { params(node_or_range: T.any(::Parser::Source::Comment, ::Parser::Source::Range, RuboCop::AST::Node), content: String).returns(T.self_type) }
+  sig { override.params(node_or_range: T.any(::Parser::Source::Comment, ::Parser::Source::Range, RuboCop::AST::Node), content: String).returns(T.self_type) }
   def replace(node_or_range, content); end
 end
 
