@@ -858,27 +858,40 @@ module RuboCop::AST::CollectionNode
   sig { params(_arg0: T.anything, _arg1: T.anything, _arg2: T.nilable(Proc)).returns(T::Boolean) }
   def empty?(*_arg0, **_arg1, &_arg2); end
 
-  sig { params(_arg0: T.anything, _arg1: T.anything, _arg2: T.nilable(Proc)).returns(RuboCop::AST::Node) }
+  sig { params(_arg0: Integer).returns(RuboCop::AST::Node) }
+  sig do
+    type_parameters(:U).params(
+      _arg0: T.any(Integer, T.type_parameter(:U))
+    ).returns(T.any(RuboCop::AST::Node, T.type_parameter(:U)))
+  end
+  sig do
+    type_parameters(:U).params(
+      _arg0: Integer,
+      _arg2: T.proc.params(index: Integer).returns(T.type_parameter(:U))
+    ).returns(T.any(RuboCop::AST::Node, T.type_parameter(:U)))
+  end
   def fetch(*_arg0, **_arg1, &_arg2); end
 
+  sig { returns(T::Enumerator[RuboCop::AST::Node]) }
+  sig { params(_arg2: T.proc.params(node: RuboCop::AST::Node).returns(T.anything)).returns(T.nilable(RuboCop::AST::Node)) }
   sig do
-    params(
-      _arg0: T.anything,
-      _arg1: T.anything,
-      _arg2: T.nilable(T.proc.params(node: RuboCop::AST::Node).returns(T.anything))
-    ).returns(T.nilable(RuboCop::AST::Node))
+    type_parameters(:U).params(
+      _arg0: T.proc.returns(T.type_parameter(:U)),
+      _arg2: T.proc.params(node: RuboCop::AST::Node).returns(T.anything)
+    ).returns(T.any(RuboCop::AST::Node, T.type_parameter(:U)))
   end
   def find(*_arg0, **_arg1, &_arg2); end
 
-  sig { params(_arg0: T.anything, _arg1: T.anything, _arg2: T.nilable(Proc)).returns(T.nilable(RuboCop::AST::Node)) }
+  sig { returns(T.nilable(RuboCop::AST::Node)) }
+  sig { params(_arg0: Integer).returns(T::Array[RuboCop::AST::Node]) }
   def first(*_arg0, **_arg1, &_arg2); end
 
+  sig { type_parameters(:U).params(_arg0: T::Module[T.type_parameter(:U)]).returns(T::Array[T.type_parameter(:U)]) }
   sig do
-    type_parameters(:U).params(
+    type_parameters(:U, :V).params(
       _arg0: T::Module[T.type_parameter(:U)],
-      _arg1: T.anything,
-      _arg2: T.nilable(Proc)
-    ).returns(T::Array[T.type_parameter(:U)])
+      _arg2: T.proc.params(node: T.type_parameter(:U)).returns(T.type_parameter(:V))
+    ).returns(T::Array[T.type_parameter(:V)])
   end
   def grep(*_arg0, **_arg1, &_arg2); end
 
